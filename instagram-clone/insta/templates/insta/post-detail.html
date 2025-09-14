@@ -1,0 +1,17 @@
+
+  {%if object.content%}
+    <img src="{{post.content.url}}"width="25%" height="30%"><br>
+  {%endif%}
+  {{object.caption}}<br>
+  Description: {{object.description}}<br>
+  Created By: {{object.created_by}}<br>
+  Created At: {{object.created_at}}<br>
+
+  <form action="{% url 'comment' post.id%}" method="POST">
+    {% csrf_token %}
+    <input for="comment" name="comment" type="text">
+    <input type="submit" value="Add Comment">
+  </form>
+
+  <a href="{% url 'view_comments'  post.id %}" >View Previous Comments</a>
+  <br><br>

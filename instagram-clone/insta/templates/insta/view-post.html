@@ -1,0 +1,30 @@
+<h3>My Posts</h3>
+{%for post in posts%}
+  <p>
+    {%if post.content%}
+      <img src="{{post.content.url}}"width="25%" height="30%"><br>
+    {%endif%}
+    <a href="{% url 'PostDetailView' post.id %}" >{{post.caption}}</a><br>
+    Description: {{post.description}}<br>
+    Created By: {{post.created_by}}<br>
+    Created At: {{post.created_at}}<br>
+    <a href="{% url 'PostDetailView' post.id %}" >View Post</a>
+    <a href="{% url 'edit_post' post.id %}" >Edit Post</a>
+    <a href="{% url 'delete_post' post.id %}" >Delete Post</a><br><br>
+    <a href="{% url 'like_increment'  post.id %}" >Like</a>&nbsp;Likes: {{post.like_count}}<br>
+  </p>
+
+  <form action="{% url 'comment' post.id%}" method="POST">
+    {% csrf_token %}
+    <input for="comment" name="comment" type="text">
+    <input type="submit" value="Add Comment">
+  </form>
+
+  <a href="{% url 'view_comments'  post.id %}" >View Previous Comments</a>
+  <br><br>
+{%endfor%}
+<a href="{% url 'CreatePost' %}" >New Post</a>
+<br>
+<a href="{% url 'content' %}" >Profile</a>
+<br>
+<a href="{% url 'logout' %}">Logout</a>

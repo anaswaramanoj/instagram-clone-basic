@@ -1,0 +1,25 @@
+<h3>My Profile</h3>
+<p>
+Username: {{user.username}}<br>
+First Name: {{user.first_name}}<br>
+Last Name: {{user.last_name}}<br>
+Email: {{user.email}}<br>
+D.O.B.: {{user.dob}}<br>
+Age: {{user.age}}<br>
+Birthday today?: {{user.is_birthday}}<br>
+Gender: {{user.gender}}<br>
+Blood Group: {{user.blood_group}}<br>
+Phone Number: {{user.phone_number}}<br>
+</p>
+
+
+<button type="submit"><a href="{% url 'EditUser' %}">Edit</a></button>
+<br><br>
+<button type="submit"><a href="{% url 'EditGeneric' %}">Edit Generic</a></button>
+<br><br>
+<button type="submit"><a href="{% url 'CreatePost' %}">Create Post</a></button>
+<br><br>
+<button type="submit"><a href="{% url 'ViewPost' %}">View Posts</a></button>
+<br><br>
+
+<a href="{% url 'logout' %}">Logout</a>

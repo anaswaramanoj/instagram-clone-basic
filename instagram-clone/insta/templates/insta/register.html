@@ -1,0 +1,14 @@
+<h1>Register</h1>
+
+<form class="" action="" method="post">
+  {% csrf_token %}
+
+  {{form.as_p}}
+  {%if form.errors%}
+    {{form.errors}}
+  {%endif%}
+
+
+  <input type="submit" value="Submit User"><br>
+  <br>Already have an account? <a href="{% url 'login' %}" >Login</a>
+</form>

@@ -1,0 +1,7 @@
+<h1>Login</h1>
+<form class="" action="{% url 'login' %}" method="post">
+  {% csrf_token %}
+  {{form.as_p}}
+  <input type="submit" value="Login User"><br>
+  <br>Don't have an account? <a href="{% url 'register' %}">Sign Up</a>
+</form>
